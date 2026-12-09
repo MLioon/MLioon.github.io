@@ -1,0 +1,448 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+
+/* ========== 导航栏（同作品列表页） ========== */
+.site-header {
+    position: fixed;
+    left: 0; top: 0; right: 0;
+    z-index: 100;
+    background: #ffffff;
+    height: 84px;
+}
+
+.header-inner {
+    position: relative;
+    width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+}
+
+.logo {
+    position: absolute;
+    left: 0; top: 20px;
+    width: 44px; height: 40px;
+}
+
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.logo-title {
+    position: absolute;
+    left: 56px; top: 27px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #000000;
+}
+
+.main-nav {
+    position: absolute;
+    right: 0; top: 34px;
+    display: flex;
+    gap: 64px;
+}
+
+.main-nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #767676;
+    transition: color 0.3s;
+}
+
+.main-nav a.active,
+.main-nav a:hover { color: #333333; }
+
+.divider {
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 1200px;
+    height: 2px;
+    background: #d8d8d8;
+}
+
+/* ========== 主内容区 ========== */
+.resume-main {
+    position: relative;
+    width: 1200px;
+    height: 1750px;
+    margin: 0 auto;
+    padding-top: 84px;
+}
+
+/* 联系信息 */
+.contact-item {
+    position: absolute;
+    top: 120px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #333333;
+}
+
+.contact-item--phone { left: 0; }
+.contact-item--email { left: 534px; }
+.contact-item--addr  { left: 1132px; text-align: right; }
+
+/* 标题区 */
+.hello {
+    position: absolute;
+    top: 210px;
+    left: 30px;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 144px;
+    line-height: 1;
+    color: #333333;
+}
+
+.name {
+    position: absolute;
+    top: 351px;
+    left: 30px;
+    font-family: "Noto Sans SC", "思源黑体", sans-serif;
+    font-size: 122px;
+    font-weight: 400;
+    line-height: 1;
+    color: #333333;
+}
+
+.name-bold { font-weight: 700; }
+
+.major {
+    position: absolute;
+    top: 542px;
+    left: 30px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    color: #767676;
+}
+
+.intro {
+    position: absolute;
+    top: 598px;
+    left: 30px;
+    width: 582px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 2;
+    color: #333333;
+}
+
+/* 简历水印 */
+.resume-watermark {
+    position: absolute;
+    top: 199px;
+    left: 588px;
+    width: 841px;
+    height: 173px;
+    object-fit: contain;
+    opacity: 0.2;
+}
+
+/* 区块标题 */
+.section-title {
+    position: absolute;
+    left: 30px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 2;
+    color: #333333;
+}
+
+/* 关于我 */
+.section-title { top: 870px; }
+
+.about-list {
+    position: absolute;
+    top: 965px;
+    left: 30px;
+    width: 580px;
+}
+
+.about-item {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.about-item strong {
+    font-weight: bold;
+}
+
+/* 相关经历 */
+.section-title--exp { top: 1449px; }
+
+.exp-status {
+    position: absolute;
+    top: 1544px;
+    left: 32px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 2;
+    color: #767676;
+}
+
+.exp-desc {
+    position: absolute;
+    top: 1592px;
+    left: 32px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 2;
+    color: #333333;
+}
+
+.arrow-right {
+    position: absolute;
+    top: 1656px;
+    left: 30px;
+    width: 18px;
+    height: 18px;
+}
+
+.exp-call {
+    position: absolute;
+    top: 1649px;
+    left: 52px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 2;
+    color: #333333;
+}
+
+/* 教育背景 */
+.section-title--edu { top: 702px; left: 714px; }
+
+.edu-school {
+    position: absolute;
+    top: 774px;
+    left: 714px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 2;
+    color: #333333;
+}
+
+.edu-year {
+    position: absolute;
+    top: 822px;
+    left: 714px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 2;
+    color: #767676;
+}
+
+/* 职业技能 */
+.section-title--skill { top: 922px; left: 714px; }
+
+.skill-tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 58px;
+    border-radius: 30px;
+    font-family: "Alata", sans-serif;
+    font-size: 26px;
+    line-height: 2;
+}
+
+.skill-tag--dark {
+    background: #333333;
+    color: #FFFFFF;
+    border: 2px solid #333333;
+}
+
+.skill-tag--light {
+    background: #FFFFFF;
+    color: #333333;
+    border: 2px solid #333333;
+}
+
+/* Photoshop */
+.skill-tag:nth-of-type(1) { top: 1020px; left: 714px; width: 168px; }
+/* Illustrator */
+.skill-tag:nth-of-type(2) { top: 1020px; left: 894px; width: 168px; }
+/* Animate */
+.skill-tag:nth-of-type(3) { top: 1112px; left: 714px; width: 154px; }
+/* 3Ds MAX */
+.skill-tag:nth-of-type(4) { top: 1110px; left: 880px; width: 154px; }
+/* Premiere Pro */
+.skill-tag:nth-of-type(5) { top: 1204px; left: 714px; width: 198px; }
+/* MasterGo */
+.skill-tag:nth-of-type(6) { top: 1296px; left: 714px; width: 166px; }
+/* HTML/CSS */
+.skill-tag:nth-of-type(7) { top: 1296px; left: 892px; width: 162px; }
+/* JavaScript */
+.skill-tag:nth-of-type(8) { top: 1388px; left: 714px; width: 166px; }
+
+/* 作品集入口 */
+.portfolio-link {
+    position: absolute;
+    top: 1642px;
+    left: 842px;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.portfolio-arrow {
+    width: 24px;
+    height: 24px;
+    margin-left: -26px;
+}
+
+.portfolio-text {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 2;
+    color: #333333;
+    margin-left: 2px;
+}
+
+/* 装饰方块 */
+.deco-box {
+    position: absolute;
+    top: 1536px;
+    left: 944px;
+    width: 154px;
+    height: 154px;
+    background: #FFFFFF;
+    border: 2px solid #333333;
+}
+
+.deco-square {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #333333;
+}
+
+.deco-square--1 {
+    top: 27px;
+    left: 27px;
+}
+
+.deco-square--2 {
+    top: 102px;
+    left: 102px;
+}
+
+/* ========== 页脚 ========== */
+.site-footer {
+    width: 100%;
+    background: #333333;
+}
+
+.footer-inner {
+    position: relative;
+    width: 1200px;
+    height: 406px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    position: absolute;
+    top: 47px;
+    left: 4px;
+    width: 97px;
+    height: 90px;
+}
+
+.footer-brand-name {
+    position: absolute;
+    top: 168px;
+    left: 4px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-col-title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-title--nav { position: absolute; top: 70px; right: 490px; }
+.footer-title--contact { position: absolute; top: 70px; right: 274px; }
+
+.footer-nav {
+    position: absolute;
+    top: 131px;
+    left: 622px;
+    width: 130px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 18px;
+}
+
+.footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line {
+    position: absolute;
+    left: 838px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line--1 { top: 131px; }
+.footer-contact-line--2 { top: 169px; }
+.footer-contact-line--3 { top: 207px; }
+
+.footer-divider {
+    position: absolute;
+    top: 294px;
+    left: 0;
+    width: 1200px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+.footer-copyright {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #b9b3b3;
+}

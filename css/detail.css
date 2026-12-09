@@ -1,0 +1,506 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+}
+
+/* ========== 深色区域：建筑模型与标注 ========== */
+.detail-hero {
+    width: 100%;
+    background: #333333;
+}
+
+.hero-inner {
+    position: relative;
+    width: 1200px;
+    height: 1450px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+/* 关闭按钮 */
+.close-btn {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #C5C5C5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.close-btn:hover {
+    background: #F0F0F0;
+}
+
+.close-btn img {
+    width: 48px;
+    height: 48px;
+}
+
+/* 作品描述 */
+.hero-desc {
+    position: absolute;
+    top: 175px;
+    left: 0px;
+    width: 456px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 18px;
+    line-height: 32px;
+    color: #FFFFFF;
+    text-indent: 2em;
+}
+
+/* 主图 */
+.main-model {
+    position: absolute;
+    top: 347px;
+    left: 249px;
+    width: 701px;
+    height: 866px;
+    object-fit: contain;
+}
+
+/* 标注图通用 */
+.anno {
+    position: absolute;
+    object-fit: contain;
+}
+
+/* 连接线（水平/垂直） */
+.line {
+    position: absolute;
+    background: #FFFFFF;
+}
+
+/* 圆点 */
+.dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+/* ========== 标注入场动画：初始隐藏，.show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof { opacity: 1; transition-delay: 0.4s; }
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong { opacity: 1; transition-delay: 1.0s; }
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof { opacity: 1; transition-delay: 1.6s; }
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof { opacity: 1; transition-delay: 2.2s; }
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner { opacity: 1; transition-delay: 2.8s; }
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong { opacity: 1; transition-delay: 3.4s; }
+
+/* ========== 标注入场动画：初始隐藏，.show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof { opacity: 1; transition-delay: 0.2s; }
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong { opacity: 1; transition-delay: 0.5s; }
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof { opacity: 1; transition-delay: 0.8s; }
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof { opacity: 1; transition-delay: 1.1s; }
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner { opacity: 1; transition-delay: 1.4s; }
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong { opacity: 1; transition-delay: 1.7s; }
+
+/* ========== 标注入场动画：初始隐藏，.show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof { opacity: 1; transition-delay: 0.5s; }
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong { opacity: 1; transition-delay: 0.5s; }
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof { opacity: 1; transition-delay: 0.8s; }
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof { opacity: 1; transition-delay: 1.1s; }
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner { opacity: 1; transition-delay: 1.4s; }
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong { opacity: 1; transition-delay: 1.7s; }
+
+/* ========== 标注入场动画：初始隐藏，.show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof { opacity: 1; transition-delay: 0.2s; }
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong { opacity: 1; transition-delay: 0.5s; }
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof { opacity: 1; transition-delay: 0.8s; }
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof { opacity: 1; transition-delay: 1.1s; }
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner { opacity: 1; transition-delay: 1.4s; }
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong { opacity: 1; transition-delay: 1.7s; }
+
+/* ========== 标注入场动画：初始隐藏，.show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof { opacity: 1; transition-delay: 0.2s; }
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong { opacity: 1; transition-delay: 0.5s; }
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof { opacity: 1; transition-delay: 0.8s; }
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof { opacity: 1; transition-delay: 1.1s; }
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner { opacity: 1; transition-delay: 1.4s; }
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong { opacity: 1; transition-delay: 1.7s; }
+
+/* ========== 标注入场动画：初始隐藏，加 .show 后从上到下依次呈现 ========== */
+
+/* ========== 标注入场动画：初始隐藏，加 .show 后从上到下依次呈现 ========== */
+.anno, .line, .dot, .connector {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero-inner.show .anno--roof,
+.hero-inner.show .connector--roof {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+.hero-inner.show .anno--roof-dougong,
+.hero-inner.show .line--roof-dougong,
+.hero-inner.show .dot--roof-dougong {
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+.hero-inner.show .anno--third-roof,
+.hero-inner.show .line--third-roof,
+.hero-inner.show .dot--third-roof {
+    opacity: 1;
+    transition-delay: 0.8s;
+}
+
+.hero-inner.show .anno--second-roof,
+.hero-inner.show .line--second-roof,
+.hero-inner.show .dot--second-roof {
+    opacity: 1;
+    transition-delay: 1.1s;
+}
+
+.hero-inner.show .anno--first-corner,
+.hero-inner.show .line--first-corner,
+.hero-inner.show .dot--first-corner {
+    opacity: 1;
+    transition-delay: 1.4s;
+}
+
+.hero-inner.show .anno--first-dougong,
+.hero-inner.show .line--first-dougong,
+.hero-inner.show .dot--first-dougong {
+    opacity: 1;
+    transition-delay: 1.7s;
+}
+
+.anno--roof          { top: 218px;  left: 722px; width: 236px; height: 143.29px; }
+.anno--roof-dougong  { top: 429px;  left: 48px;  width: 236px; height: 132.56px; }
+.anno--third-roof    { top: 473px;  left: 902px; width: 236px; height: 133.55px; }
+.anno--second-roof   { top: 739px;  left: 0px;   width: 236px; height: 136.58px; }
+.anno--first-corner  { top: 941px;  left: 964px; width: 236px; height: 124px; }
+.anno--first-dougong { top: 1256px; left: 482px; width: 236px; height: 139.8px; }
+
+/* 连接线（水平/垂直） */
+.line {
+    position: absolute;
+    background: #FFFFFF;
+}
+
+/* 圆点 */
+.dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+/* 连接线1：屋顶（L形，圆角16） */
+.connector--roof {
+    position: absolute;
+    top: 282px;
+    left: 620px;
+    width: 102px;
+    height: 66px;
+    overflow: visible;
+}
+
+/* 连接线2：屋顶斗拱，端点(786, 503.5) */
+.line--roof-dougong { top: 502.5px; left: 282px; width: 144px; height: 2px; }
+.dot--roof-dougong  { top: 497.5px; left: 420px; }
+
+/* 连接线3：三楼屋顶，起点(987, 517.5) */
+.line--third-roof { top: 516.5px; left: 627px; width: 275px; height: 2px; }
+.dot--third-roof  { top: 511.5px; left: 621px; }
+
+/* 连接线4：二楼屋顶，端点(739, 806.5) */
+.line--second-roof { top: 805.5px; left: 236px; width: 143px; height: 2px; }
+.dot--second-roof  { top: 800.5px; left: 373px; }
+
+/* 连接线5：一楼拐角，起点(1230, 988.5) */
+.line--first-corner { top: 987.5px; left: 870px; width: 94px; height: 2px; }
+.dot--first-corner  { top: 982.5px; left: 864px; }
+
+/* 连接线6：一楼斗拱（竖线），顶端(960.5, 996) */
+.line--first-dougong { top: 996px; left: 599.5px; width: 2px; height: 260px; }
+.dot--first-dougong  { top: 990px; left: 594.5px; }
+
+/* ========== 白色区域：建模说明 ========== */
+.detail-content {
+    width: 100%;
+    background: #FFFFFF;
+}
+
+.content-inner {
+    position: relative;
+    width: 1200px;
+    height: 1134px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.content-img {
+    position: absolute;
+    object-fit: cover;
+}
+
+.content-img--baimo {
+    top: 70px;
+    left: 204px;
+    width: 396px;
+    height: 514px;
+}
+
+.content-text {
+    position: absolute;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 32px;
+    color: #333333;
+    text-indent: 2em;
+}
+
+.content-text--1 {
+    top: 146px;
+    left: 690px;
+    width: 390px;
+}
+
+.content-text--2 {
+    top: 679px;
+    left: 146px;
+    width: 390px;
+}
+
+.content-img--model {
+    top: 584px;
+    left: 600px;
+    width: 396px;
+    height: 514px;
+}
+
+/* ========== 页脚 ========== */
+.site-footer {
+    width: 100%;
+    background: #333333;
+}
+
+.footer-inner {
+    position: relative;
+    width: 1200px;
+    height: 406px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    position: absolute;
+    top: 47px;
+    left: 4px;
+    width: 97px;
+    height: 90px;
+}
+
+.footer-brand-name {
+    position: absolute;
+    top: 168px;
+    left: 4px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-col-title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-title--nav {
+    position: absolute;
+    top: 70px;
+    right: 490px;
+}
+
+.footer-title--contact {
+    position: absolute;
+    top: 70px;
+    right: 274px;
+}
+
+.footer-nav {
+    position: absolute;
+    top: 131px;
+    left: 622px;
+    width: 130px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 18px;
+}
+
+.footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line {
+    position: absolute;
+    left: 838px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line--1 { top: 131px; }
+.footer-contact-line--2 { top: 169px; }
+.footer-contact-line--3 { top: 207px; }
+
+.footer-divider {
+    position: absolute;
+    top: 294px;
+    left: 0;
+    width: 1200px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+.footer-copyright {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #b9b3b3;
+}

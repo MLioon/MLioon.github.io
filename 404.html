@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · MLioon</title>
+    <link rel="stylesheet" href="./css/404.css">
+</head>
+<body>
+    <div class="pages-wrapper" id="pagesWrapper">
+        <section class="page page-404">
+            <img src="./img/404.png" alt="404" class="bg-404">
+            <a href="javascript:history.back()" class="back-btn" title="返回">
+                <img src="./img/返回.png" alt="返回" class="back-arrow">
+            </a>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            var wrapper = document.getElementById('pagesWrapper');
+            var scale = 1;
+            function fit() {
+                scale = window.innerWidth / 1920;
+                wrapper.style.transform = 'scale(' + scale + ')';
+            }
+            fit();
+            window.addEventListener('resize', fit);
+        })();
+    </script>
+</body>
+</html>

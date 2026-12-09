@@ -1,0 +1,473 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    background: #333333;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ========== 固定导航栏 ========== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 84px;
+    background: transparent;
+    z-index: 100;
+    transform-origin: top left;
+    transition: background 0.3s;
+}
+
+/* 滚动到第二屏后：切换为首页导航样式（白底深色） */
+.site-header.nav-scrolled {
+    background: #ffffff;
+}
+
+.logo {
+    position: absolute;
+    left: 50px;
+    top: 20px;
+    width: 44px;
+    height: 40px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-title {
+    margin: 0;
+    position: absolute;
+    left: 106px;
+    top: 27px;
+    height: 41px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 41px;
+    color: #FFFFFF;
+    transition: color 0.3s;
+}
+
+.site-header.nav-scrolled .logo-title {
+    color: #000000;
+}
+
+nav {
+    position: absolute;
+    right: 50px;
+    top: 34px;
+    display: flex;
+    gap: 64px;
+}
+
+nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #9B9B9B;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #FFFFFF;
+}
+
+nav a.active {
+    color: #FFFFFF;
+}
+
+/* 滚动后文字变深色 */
+.site-header.nav-scrolled nav a {
+    color: #767676;
+}
+
+.site-header.nav-scrolled nav a.active,
+.site-header.nav-scrolled nav a:hover {
+    color: #333333;
+}
+
+.divider {
+    position: absolute;
+    left: 50px;
+    top: 82px;
+    width: 1820px;
+    height: 2px;
+    background: #D8D8D8;
+}
+
+/* ========== 页面容器 ========== */
+.pages-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    transform-origin: top left;
+}
+
+.page {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+}
+
+/* 第一屏：深色背景 */
+.page-1 {
+    background: #333333;
+}
+
+/* 脸 */
+.face {
+    position: absolute;
+    left: 591px;
+    top: 288px;
+    width: 738px;
+    height: 340px;
+    object-fit: contain;
+}
+
+/* WHO AM I ? */
+.who-am-i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 711px;
+    text-align: center;
+    font-family: "Permanent Marker", cursive;
+    font-size: 144px;
+    line-height: 1;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+}
+
+/* ========== 第二屏：个人信息 ========== */
+.page-2 {
+    background: #FFFFFF;
+}
+
+/* 自我介绍 */
+.intro {
+    position: absolute;
+    left: 360px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 32px;
+    color: #333333;
+}
+
+.intro--1 {
+    top: 173px;
+    width: 705px;
+}
+
+.intro--2 {
+    top: 262px;
+    width: 705px;
+}
+
+/* 区块标题（专业技能 / 创作方法） */
+.section-title {
+    position: absolute;
+    left: 360px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+}
+
+.section-title {
+    top: 406px;
+}
+
+.method-title {
+    top: 650px;
+}
+
+/* 技能图标 */
+.skill-icons {
+    position: absolute;
+    top: 479px;
+    left: 360px;
+    display: flex;
+    gap: 22px;
+}
+
+.skill-icons img {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+}
+
+/* 技能标签文字 */
+.skill-tags {
+    position: absolute;
+    top: 570px;
+    left: 360px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+    white-space: nowrap;
+}
+
+/* 创作方法 */
+.method-text {
+    position: absolute;
+    top: 723px;
+    left: 360px;
+    width: 705px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 40px;
+    color: #333333;
+}
+
+/* 设计理念 */
+.philosophy {
+    position: absolute;
+    top: 844px;
+    left: 360px;
+    width: 705px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 32px;
+    color: #333333;
+}
+
+/* 右侧 logo */
+.about-logo {
+    position: absolute;
+    top: 251px;
+    left: 1212px;
+    width: 348px;
+    height: 316px;
+    object-fit: contain;
+}
+
+/* 右侧联系信息 */
+.about-contact {
+    position: absolute;
+    top: 619px;
+    left: 1212px;
+}
+
+.about-contact p {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 48px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+/* ========== 第三屏：联系页第二屏内容 ========== */
+.page-3 {
+    background: #FFFFFF;
+}
+
+/* MLioon 标题 */
+.page-3 .page3-title {
+    position: absolute;
+    left: 50px; top: 126px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 信息项（4 组） */
+.page-3 .info-item { position: absolute; }
+
+.page-3 .info-bar {
+    position: absolute;
+    left: 0; top: 0;
+    width: 8px; height: 79px;
+    background: #333333;
+    border-radius: 5px;
+}
+
+.page-3 .info-label {
+    position: absolute;
+    left: 36px; top: 0;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 37px;
+    height: 37px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.page-3 .info-value {
+    position: absolute;
+    left: 37px; top: 53px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    height: 26px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.page-3 .info-item--3 .info-value { left: 36px; }
+
+.page-3 .info-item--1 { left: 50px; top: 284px; }
+.page-3 .info-item--2 { left: 665px; top: 284px; }
+.page-3 .info-item--3 { left: 985px; top: 284px; }
+.page-3 .info-item--4 { left: 1405px; top: 284px; }
+
+/* 社交平台 */
+.page-3 .social-item { position: absolute; display: flex; align-items: flex-start; }
+.page-3 .social-icon { width: 56px; height: 56px; object-fit: contain; }
+.page-3 .social-text { margin-left: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+.page-3 .social-name {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-3 .social-account {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-3 .social-item--bili { left: 50px; top: 484px; }
+.page-3 .social-item--weibo { left: 462px; top: 484px; }
+
+.page-3 .wechat-qr {
+    position: absolute;
+    left: 829px; top: 461px;
+    width: 131px; height: 131px;
+    object-fit: cover;
+}
+
+/* ===== 页脚（与首页同款，位于第三屏底部） ===== */
+.page3-footer {
+    position: absolute;
+    top: 674px;
+    left: 0;
+    width: 1920px;
+    height: 406px;
+    background: #333333;
+}
+
+.page3-footer .footer-left {
+    position: absolute;
+    left: 99px;
+    top: 0;
+}
+
+.page3-footer .footer-logo {
+    position: absolute;
+    left: 0;
+    top: 47px;
+    width: 97px;
+    height: 90px;
+}
+
+.page3-footer .footer-brand {
+    position: absolute;
+    left: 0;
+    top: 168px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.page3-footer .footer-center {
+    position: absolute;
+    left: 982px;
+    top: 70px;
+}
+
+.page3-footer .footer-center h4 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.page3-footer .footer-nav {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px 80px;
+}
+
+.page3-footer .footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    color: #b9b3b3;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.page3-footer .footer-nav a:hover {
+    color: #e0e0e0;
+}
+
+.page3-footer .footer-right {
+    position: absolute;
+    left: 1373px;
+    top: 70px;
+}
+
+.page3-footer .footer-right h4 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 29px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.page3-footer .footer-right p {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    color: #b9b3b3;
+    margin-top: 32px;
+}
+
+.page3-footer .footer-right p + p {
+    margin-top: 10px;
+}
+
+.page3-footer .footer-divider {
+    position: absolute;
+    left: 50px;
+    top: 294px;
+    width: 1820px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+.page3-footer .footer-copyright {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 340px;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    color: #b9b3b3;
+}

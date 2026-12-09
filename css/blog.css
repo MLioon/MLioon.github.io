@@ -1,0 +1,747 @@
+@charset "utf-8";
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+
+/* ========== 导航栏（1200px 居中，深色→浅色切换） ========== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 84px;
+    background: transparent;
+    z-index: 100;
+    transition: background 0.3s;
+}
+
+.site-header.nav-scrolled { background: #ffffff; }
+
+.site-header > header {
+    position: relative;
+    width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.logo {
+    position: absolute;
+    left: 0; top: 20px;
+    width: 44px; height: 40px;
+}
+
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.logo-title {
+    position: absolute;
+    left: 56px; top: 27px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #FFFFFF;
+    transition: color 0.3s;
+    margin: 0;
+}
+
+.site-header.nav-scrolled .logo-title { color: #000000; }
+
+.main-nav {
+    position: absolute;
+    right: 0; top: 34px;
+    display: flex;
+    gap: 64px;
+}
+
+.main-nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #9B9B9B;
+    transition: color 0.3s;
+}
+
+.main-nav a.active { color: #FFFFFF; }
+.main-nav a:hover { color: #FFFFFF; }
+
+.site-header.nav-scrolled .main-nav a { color: #767676; }
+.site-header.nav-scrolled .main-nav a.active,
+.site-header.nav-scrolled .main-nav a:hover { color: #333333; }
+
+.divider {
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 1200px;
+    height: 2px;
+    background: #D8D8D8;
+}
+
+/* ========== 页面容器 ========== */
+.pages-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* ========== 英雄区（背景 + 居中标题） ========== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.hero-bg {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.hero-mask {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('../img/蒙版5.png');
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+}
+
+.hero-title {
+    position: absolute;
+    left: 0; right: 0;
+    top: 363px;
+    text-align: center;
+    font-family: "Permanent Marker", cursive;
+    font-size: 72px;
+    line-height: 1;
+    color: #FFFFFF;
+    z-index: 10;
+}
+
+.hero-subtitle {
+    position: absolute;
+    left: 0; right: 0;
+    top: 517px;
+    text-align: center;
+    font-family: "Permanent Marker", cursive;
+    font-size: 36px;
+    line-height: 1;
+    color: #FFFFFF;
+    z-index: 10;
+}
+
+/* ========== 卡片内容区（正常文档流，1200px 居中） ========== */
+.blog-content {
+    position: relative;
+    z-index: 10;
+    width: 1200px;
+    margin: 0 auto;
+    padding-top: 814px;
+    padding-bottom: 80px;
+    min-height: 2831px;   /* 右栏 absolute 不占 normal flow；左栏 normal flow 高度不足，用 min-height 撑高到 y2831，使页脚紧接其后 */
+}
+
+/* 音乐播放器卡片：距页面左 360px = 容器左 0 */
+.music-card {
+    position: relative;
+    margin-left: 0;
+    width: 444px;
+    height: 130px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.music-cover {
+    position: absolute;
+    left: 0; top: 0;
+    width: 130px;
+    height: 130px;
+    border-radius: 15px 0 0 15px;
+    object-fit: cover;
+}
+
+.music-icon {
+    position: absolute;
+    left: 45px; top: 45px;
+    width: 40px; height: 40px;
+    z-index: 2;
+}
+
+.music-title {
+    position: absolute;
+    left: 213px; top: 14px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: #CF1322;
+}
+
+.music-producer {
+    position: absolute;
+    left: 224px; top: 46px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #333333;
+}
+
+.music-lyricist {
+    position: absolute;
+    left: 232px; top: 67px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #767676;
+}
+
+.music-progress {
+    position: absolute;
+    left: 137px; top: 109px;
+    width: 65px;
+    height: 1.5px;
+    background: #767676;
+}
+
+.music-time {
+    position: absolute;
+    left: 205px; top: 99px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #767676;
+}
+
+.music-controls {
+    position: absolute;
+    left: 313px; top: 96px;
+    width: 120px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-controls .ctrl-ico {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* 站点统计卡片：距页面左 360px = 容器左 0 */
+.stats-card {
+    position: relative;
+    margin-top: 54px;        /* 两卡片间距 = 998-814-130 = 54px */
+    margin-left: 0;
+    width: 444px;
+    height: 475px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 107px 60px 44px 78px;  /* 距矩形上107 右60 下44 左78 */
+}
+
+.stats-bar {
+    position: absolute;
+    left: 50px; top: 41px;   /* 标题距顶 41，竖条与标题同步 */
+    width: 6px; height: 30px;
+    border-radius: 5px;
+    background: #333333;
+}
+
+.stats-title {
+    position: absolute;
+    left: 68px; top: 41px;   /* 标题底部 41+28=69，距六行容器顶 107 间距 38px */
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 六行容器：flex 纵向布局，行间距 30px */
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.stats-row {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* 行间距 30px，稳定生效 */
+.stats-row + .stats-row {
+    margin-top: 30px;
+}
+
+.stats-ico {
+    width: 24px; height: 24px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.stats-label {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    color: #333333;
+}
+
+.stats-value {
+    margin-left: auto;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+}
+
+.stats-value .stats-num { font-size: 22px; }
+.stats-value .stats-unit { font-size: 20px; font-weight: normal; }
+
+/* ========== 天气卡片：444×629 #FFFFFF 弥散阴影，距上方统计卡片 54px ========== */
+.weather-card {
+    position: relative;
+    margin-top: 54px;
+    margin-left: 0;
+    width: 444px;
+    height: 629px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 定位.png 24×24 在卡片内 (26, 33.5) */
+.loc-ico {
+    position: absolute;
+    left: 26px; top: 33.5px;
+    width: 24px; height: 24px;
+    object-fit: contain;
+}
+
+/* 太原市 22号 #333333 在 (62, 31) */
+.loc-text {
+    position: absolute;
+    left: 62px; top: 31px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 29℃ 庞门正道标题体 64号 #333333 在 (55, 117) */
+.temp-main {
+    position: absolute;
+    left: 55px; top: 117px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 晴天图标小矩形 90×90 #FFF1B8 圆角25 在 (302, 131) */
+.weather-icon-box {
+    position: absolute;
+    left: 302px; top: 131px;
+    width: 90px; height: 90px;
+    background: #FFF1B8;
+    border-radius: 25px;
+}
+
+/* 晴天.png 56×56 居中于小矩形（小矩形在卡片302,131，中心347,176；图标居中后左上角=卡片319,148=设计稿x679,y1675） */
+.weather-icon {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px; height: 56px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+/* 晴天 24号 #333333 在 (55, 190) */
+.weather-text {
+    position: absolute;
+    left: 55px; top: 190px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 最高29℃ · 最低25℃ 16号 #767676 在 (55, 231) */
+.temp-range {
+    position: absolute;
+    left: 55px; top: 231px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #767676;
+}
+
+/* 分隔线 376×2 #D8D8D8 在 (34, 283) */
+.weather-divider {
+    position: absolute;
+    left: 34px; top: 283px;
+    width: 376px; height: 2px;
+    background: #D8D8D8;
+}
+
+/* 四个时段小矩形 76×142 #FFFFFF 弥散阴影 */
+.hour-box {
+    position: absolute;
+    top: 327px;
+    width: 76px; height: 142px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.hour-box--1 { left: 48px; }   /* 页面x408 */
+.hour-box--2 { left: 139px; }  /* 页面x499 = 408+76+15 */
+.hour-box--3 { left: 230px; }  /* 页面x590 */
+.hour-box--4 { left: 321px; }  /* 页面x681 */
+
+/* 时段内容三行：居中，行间距 18px */
+.hour-content {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+.hour-time {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #333333;
+}
+.hour-time--bold { font-weight: bold; }
+.hour-ico {
+    width: 24px; height: 24px;
+    object-fit: contain;
+}
+.hour-temp {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 三个指标小矩形 110×71 #FFFFFF 弥散阴影 */
+.metric-box {
+    position: absolute;
+    top: 501px;   /* 页面y2028 - 卡片y1527 */
+    width: 110px; height: 71px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.metric-box--1 { left: 34px; }    /* 页面x394 */
+.metric-box--2 { left: 168px; }   /* 页面x528 = 394+110+24 */
+.metric-box--3 { left: 302px; }   /* 页面x662 */
+
+/* 图标 24×24 在 (25, 11) */
+.metric-ico {
+    position: absolute;
+    left: 25px; top: 11px;
+    width: 24px; height: 24px;
+    object-fit: contain;
+}
+
+/* 标签 16号 #767676 在 (53, 12.5) */
+.metric-label {
+    position: absolute;
+    left: 53px; top: 12.5px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #767676;
+}
+
+/* 数值 16号 #333333 */
+.metric-value {
+    position: absolute;
+    top: 39px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #333333;
+}
+.metric-value--1 { left: 59px; }   /* 32° 页面x453 */
+.metric-value--2 { left: 52px; }   /* 84% 页面x580 */
+.metric-value--3 { left: 25px; }   /* 28km/h 页面x687 */
+
+/* ========== 右栏：图片卡片 + 博客卡片 ========== */
+.blog-right-column {
+    position: absolute;
+    left: 510px;   /* 页面x870 - 容器x360 = 510 */
+    top: 814px;    /* 与左栏 music-card 同行 */
+    width: 690px;
+}
+
+/* 图片卡片：690×323 圆角15 */
+.blog-image-card {
+    position: relative;
+    width: 690px;
+    height: 323px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.blog-image-card + .blog-image-card,
+.blog-image-card + .post-card,
+.post-card + .post-card {
+    margin-top: 54px;   /* 所有右栏卡片间距均为 54px */
+}
+
+.blog-image {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 蒙版：与图片同位置，做模糊效果 */
+.blog-image-mask {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+}
+
+.blog-image-mask--6 { background-image: url('../img/蒙版6.png'); }
+.blog-image-mask--7 { background-image: url('../img/蒙版7.png'); }
+
+/* 图片卡片内文字：两行间隔37，水平居中，在蒙版上方 */
+.blog-image-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 37px;
+    z-index: 3;
+}
+
+.blog-image-text--1 { top: 84px; }   /* y898 - 卡片y814 */
+.blog-image-text--2 { top: 77px; }   /* y1268 - 卡片y1191 */
+
+.blog-image-title {
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.blog-image-title--en {
+    font-family: "Permanent Marker", cursive;
+    font-size: 64px;
+}
+
+.blog-image-title--cn {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.blog-image-subtitle {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+/* 博客卡片：690×? #FFFFFF 弥散阴影 圆角15 */
+.post-card {
+    position: relative;
+    width: 690px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.post-card--1 { height: 294px; }
+.post-card--2 { height: 233px; }
+.post-card--3 { height: 257px; }
+.post-card--4 { height: 196px; }
+
+/* 文字区：标题/描述/日期三行，行间距 26px */
+.post-text {
+    position: absolute;
+    top: 31px;   /* y1599-y1568=31 / y1948-y1916=32 / y2234-y2203=31 / y2545-y2514=31 */
+}
+
+.post-text--left { left: 29px; }    /* x899-x870=29 */
+.post-text--right { left: 282px; }  /* x1152-x870=282 */
+
+/* 第一个文本框 379×232，第三个 379×195 */
+.post-card--1 .post-text { width: 379px; height: 232px; }
+.post-card--3 .post-text { width: 379px; height: 195px; }
+
+.post-title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #333333;
+}
+
+.post-desc {
+    margin-top: 26px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #767676;
+}
+
+.post-date {
+    margin-top: 26px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #767676;
+}
+
+/* 图片区：262宽，高与卡片一致 */
+.post-image {
+    position: absolute;
+    top: 0;
+    width: 262px;
+    overflow: hidden;
+}
+
+.post-image--left { left: 0; border-radius: 15px 0 0 15px; }     /* 左上左下圆角 */
+.post-image--right { right: 0; border-radius: 0 15px 15px 0; }  /* 右上右下圆角 */
+
+.post-image--1 { height: 294px; }
+.post-image--2 { height: 233px; }
+.post-image--3 { height: 257px; }
+.post-image--4 { height: 196px; }
+
+.post-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========== 页脚（同作品列表页） ========== */
+.site-footer {
+    width: 100%;
+    background: #333333;
+    margin-top: 0;
+}
+
+.footer-inner {
+    position: relative;
+    width: 1200px;
+    height: 406px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    position: absolute;
+    top: 47px;
+    left: 4px;
+    width: 97px;
+    height: 90px;
+}
+
+.footer-brand-name {
+    position: absolute;
+    top: 168px;
+    left: 4px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-col-title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-title--nav { position: absolute; top: 70px; right: 490px; }
+.footer-title--contact { position: absolute; top: 70px; right: 274px; }
+
+.footer-nav {
+    position: absolute;
+    top: 131px;
+    left: 622px;
+    width: 130px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 18px;
+}
+
+.footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line {
+    position: absolute;
+    left: 838px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line--1 { top: 131px; }
+.footer-contact-line--2 { top: 169px; }
+.footer-contact-line--3 { top: 207px; }
+
+.footer-divider {
+    position: absolute;
+    top: 294px;
+    left: 0;
+    width: 1200px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+.footer-copyright {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #b9b3b3;
+}

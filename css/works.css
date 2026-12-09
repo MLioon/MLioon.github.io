@@ -1,0 +1,546 @@
+@charset "utf-8";
+
+/* ========== 重置 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 84px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========== 导航栏（固定） ========== */
+.site-header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    background: #ffffff;
+    height: 84px;
+}
+
+.header-inner {
+    position: relative;
+    width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+}
+
+.logo {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 44px;
+    height: 40px;
+}
+
+.logo-title {
+    position: absolute;
+    left: 56px;
+    top: 27px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #000000;
+}
+
+.main-nav {
+    position: absolute;
+    right: 0;
+    top: 34px;
+    display: flex;
+    gap: 64px;
+}
+
+.main-nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #767676;
+    transition: color 0.3s;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: #333333;
+}
+
+.divider {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1200px;
+    height: 2px;
+    background: #d8d8d8;
+}
+
+/* ========== 主内容区 ========== */
+.works-main {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 93px 0 0;
+}
+
+/* 页面标题 */
+.page-title {
+    text-align: center;
+}
+
+.page-title h1 {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    color: #333333;
+    line-height: 1;
+}
+
+.page-title h1 span {
+    display: block;
+    line-height: 1;
+}
+
+.page-title h1 span:nth-of-type(1) {
+    font-size: 96px;
+}
+
+.page-title h1 span:nth-of-type(2) {
+    font-size: 64px;
+    margin-top: 0px;
+}
+
+/* 分类筛选 */
+.category-nav {
+    margin-top: 105px;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+}
+
+.category-nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    color: #767676;
+    transition: color 0.3s;
+}
+
+.category-nav a.active {
+    font-size: 28px;
+    color: #333333;
+}
+
+.category-nav a:hover {
+    color: #333333;
+}
+
+/* ========== 作品网格（瀑布流） ========== */
+.works-grid {
+    position: relative;
+    margin-top: 62px;
+    width: 1200px;
+    height: 2106px;
+}
+
+/* 卡片基础 */
+.work-card {
+    position: absolute;
+    width: 384px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+/* 各卡片精确位置和高度（间隔统一 42px） */
+.work-card:nth-child(1) { left: 0;   top: 0;   height: 613px; }
+.work-card:nth-child(2) { left: 408px; top: 0;   height: 538px; }
+.work-card:nth-child(3) { left: 816px; top: 0;   height: 673px; }
+.work-card:nth-child(4) { left: 0;   top: 655px; height: 649px; }
+.work-card:nth-child(5) { left: 408px; top: 580px; height: 887px; }
+.work-card:nth-child(6) { left: 816px; top: 715px; height: 589px; }
+.work-card:nth-child(7) { left: 0;   top: 1346px; height: 661px; }
+.work-card:nth-child(8) { left: 408px; top: 1509px; height: 597px; }
+
+/* 各卡片图片区精确高度 */
+.work-card:nth-child(1) .work-card__image { height: 495px; }
+.work-card:nth-child(2) .work-card__image { height: 394px; }
+.work-card:nth-child(3) .work-card__image { height: 552px; }
+.work-card:nth-child(4) .work-card__image { height: 512px; }
+.work-card:nth-child(5) .work-card__image { height: 757px; }
+.work-card:nth-child(6) .work-card__image { height: 452px; }
+.work-card:nth-child(7) .work-card__image { height: 528px; }
+.work-card:nth-child(8) .work-card__image { height: 454px; }
+
+.work-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* 浅色底 */
+.work-card--light {
+    background: #f1f1f1;
+}
+
+.work-card--light .work-card__title {
+    color: #333333;
+}
+
+.work-card--light .work-card__desc {
+    color: #333333;
+}
+
+/* 深色底 */
+.work-card--dark {
+    background: #333333;
+}
+
+.work-card--dark .work-card__title {
+    color: #ffffff;
+}
+
+.work-card--dark .work-card__desc {
+    color: #ffffff;
+}
+
+/* 图片区：上圆角20，下圆角0 */
+.work-card__image {
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+
+/* 文字区 */
+.work-card__title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    padding: 28px 16px 0;
+}
+
+.work-card__desc {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 21px;
+    padding: 24px 16px 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 分类导航底部对齐 */
+.category-nav--bottom {
+    align-items: flex-end;
+}
+
+/* 各分类导航间距（基于设计稿 y 坐标推导） */
+.works-grid + .category-nav { margin-top: 85px; }
+.poly-grid--3 + .category-nav { margin-top: 70px; }
+.rect-grid + .category-nav { margin-top: 70px; }
+
+.category-nav + .poly-grid--3 { margin-top: 44px; }
+.category-nav + .rect-grid { margin-top: 44px; }
+.category-nav + .poly-grid--2 { margin-top: 44px; }
+
+/* ========== 多边形卡片组 ========== */
+.poly-grid {
+    position: relative;
+    width: 1200px;
+}
+
+.poly-grid--3 { height: 533px; }
+.poly-grid--2 { height: 713px; }
+
+.poly-card {
+    position: absolute;
+    top: 0;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.poly-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 动画组：三张（多边形顶点严格衔接，无缝隙） */
+.poly-card--1 { left: 0;   width: 501px; height: 533px; clip-path: polygon(0 0, 300px 0, 501px 533px, 0 533px); -webkit-clip-path: polygon(0 0, 300px 0, 501px 533px, 0 533px); }
+.poly-card--2 { left: 300px; width: 601px; height: 533px; clip-path: polygon(0 0, 601px 0, 401px 533px, 201px 533px); -webkit-clip-path: polygon(0 0, 601px 0, 401px 533px, 201px 533px); }
+.poly-card--3 { left: 700px; width: 500px; height: 533px; clip-path: polygon(201px 0, 500px 0, 500px 533px, 1px 533px); -webkit-clip-path: polygon(201px 0, 500px 0, 500px 533px, 1px 533px); }
+
+/* 三维组：两张 */
+.poly-card--4 { left: 0;   width: 660px; height: 713px; clip-path: polygon(0 0, 660px 0, 552px 713px, 0 713px); -webkit-clip-path: polygon(0 0, 660px 0, 552px 713px, 0 713px); }
+.poly-card--5 { left: 552px; width: 648px; height: 713px; clip-path: polygon(108px 0, 648px 0, 648px 713px, 0 713px); -webkit-clip-path: polygon(108px 0, 648px 0, 648px 713px, 0 713px); }
+
+/* ========== 矩形卡片组 ========== */
+.rect-grid {
+    display: flex;
+    gap: 24px;
+}
+
+.rect-card {
+    display: block;
+    width: 588px;
+    height: 395px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.rect-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1280px) {
+    .header-inner {
+        width: calc(100% - 120px);
+    }
+    .divider {
+        width: calc(100% - 120px);
+    }
+    .works-main {
+        max-width: calc(100% - 120px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .works-grid {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+    .work-card {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: calc(50% - 12px);
+        height: auto !important;
+    }
+    .work-card__image { height: auto !important; }
+    .poly-grid,
+    .poly-grid--3,
+    .poly-grid--2 {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .poly-card {
+        position: relative !important;
+        left: auto !important;
+        width: 100% !important;
+        height: 300px !important;
+        clip-path: none !important;
+        border-radius: 12px;
+    }
+    .rect-grid {
+        flex-direction: column;
+    }
+    .rect-card {
+        width: 100%;
+        height: auto;
+    }
+    .main-nav { gap: 32px; }
+    .main-nav a { font-size: 20px; }
+    .page-title h1 span:nth-of-type(1) { font-size: 72px; }
+    .page-title h1 span:nth-of-type(2) { font-size: 48px; }
+}
+
+@media (max-width: 680px) {
+    .works-grid {
+        flex-direction: column;
+    }
+    .work-card {
+        width: 100%;
+    }
+    .header-inner {
+        width: calc(100% - 48px);
+    }
+    .divider {
+        width: calc(100% - 48px);
+    }
+    .works-main {
+        max-width: calc(100% - 48px);
+    }
+    .main-nav { gap: 16px; top: 30px; }
+    .main-nav a { font-size: 16px; }
+    .logo-title { font-size: 28px; left: 56px; }
+    .page-title h1 span:nth-of-type(1) { font-size: 48px; }
+    .page-title h1 span:nth-of-type(2) { font-size: 36px; }
+    .category-nav { gap: 16px; flex-wrap: wrap; }
+}
+
+/* ========== 观看全部按钮 ========== */
+.watch-all {
+    position: absolute;
+    left: 528px;
+    top: 4609px;
+    width: 144px;
+    height: 44px;
+    background: #333333;
+    border-radius: 25px;
+    display: block;
+    z-index: 10;
+}
+
+.watch-all__text {
+    position: absolute;
+    left: 26px;
+    top: 10px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.watch-all__icon {
+    position: absolute;
+    left: 106px;
+    top: 10px;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* ========== 页脚 ========== */
+.site-footer {
+    width: 100%;
+    background: #333333;
+    margin-top: 94px;
+}
+
+.footer-inner {
+    position: relative;
+    width: 1200px;
+    height: 406px;
+    margin: 0 auto;
+}
+
+/* Logo */
+.footer-logo {
+    position: absolute;
+    top: 47px;
+    left: 4px;
+    width: 97px;
+    height: 90px;
+}
+
+.footer-brand-name {
+    position: absolute;
+    top: 168px;
+    left: 4px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+/* 列标题 */
+.footer-col-title {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.footer-title--nav {
+    position: absolute;
+    top: 70px;
+    right: 490px;
+}
+
+.footer-title--contact {
+    position: absolute;
+    top: 70px;
+    right: 274px;
+}
+
+/* 快速导航：3行2列，词间隔50，行间距38-20=18，与联系信息三行y轴对齐 */
+.footer-nav {
+    position: absolute;
+    top: 131px;
+    left: 622px;
+    width: 130px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 18px;
+}
+
+.footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+/* 联系信息 */
+.footer-contact-line {
+    position: absolute;
+    left: 838px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #b9b3b3;
+    white-space: nowrap;
+}
+
+.footer-contact-line--1 { top: 131px; }
+.footer-contact-line--2 { top: 169px; }
+.footer-contact-line--3 { top: 207px; }
+
+/* 分割线 */
+.footer-divider {
+    position: absolute;
+    top: 294px;
+    left: 0;
+    width: 1200px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+/* 版权 */
+.footer-copyright {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #b9b3b3;
+}

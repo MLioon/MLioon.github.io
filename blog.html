@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客 · MLioon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/blog.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="site-header" id="siteHeader">
+        <header>
+            <a href="./index.html" class="logo">
+                <img src="./img/logo.png" alt="logo" id="logoImg">
+            </a>
+            <a href="./index.html" class="logo-title">MLioon</a>
+            <nav class="main-nav">
+                <a href="./index.html">首页</a>
+                <a href="./works.html">作品</a>
+                <a href="./about.html">关于</a>
+                <a href="./resume.html">简历</a>
+                <a href="#" class="active">博客</a>
+                <a href="./contact.html">联系</a>
+            </nav>
+            <div class="divider"></div>
+        </header>
+    </div>
+
+    <div class="pages-wrapper">
+        <!-- 英雄区：背景 + 标题 -->
+        <section class="hero-section">
+            <img src="./img/磁带.jpg" alt="bg" class="hero-bg">
+            <div class="hero-mask"></div>
+            <h1 class="hero-title">Welcome to My Blog!</h1>
+            <h2 class="hero-subtitle">Never say never</h2>
+
+            <!-- 卡片内容区：1200px 居中，从设计稿 y814 开始 -->
+            <main class="blog-content">
+            <!-- 音乐播放器卡片 -->
+            <article class="music-card">
+                <img src="./img/封面.jpg" alt="cover" class="music-cover">
+                <img src="./img/路径.png" alt="" class="music-icon">
+                <h3 class="music-title">舞い落ちる花びら</h3>
+                <p class="music-producer">制作人：WOOZI</p>
+                <p class="music-lyricist">作词：WOOZI</p>
+                <div class="music-progress"></div>
+                <p class="music-time">00:00/03:30</p>
+                <div class="music-controls">
+                    <img src="./img/播放.png" alt="" class="ctrl-ico">
+                    <img src="./img/循环.png" alt="" class="ctrl-ico">
+                    <img src="./img/随机.png" alt="" class="ctrl-ico">
+                    <img src="./img/菜单.png" alt="" class="ctrl-ico">
+                </div>
+            </article>
+
+            <!-- 站点统计卡片 -->
+            <article class="stats-card">
+                <span class="stats-bar"></span>
+                <h3 class="stats-title">站点统计</h3>
+
+                <div class="stats-row">
+                    <img src="./img/文档.png" alt="" class="stats-ico">
+                    <span class="stats-label">文章</span>
+                    <span class="stats-value">14</span>
+                </div>
+                <div class="stats-row">
+                    <img src="./img/分类.png" alt="" class="stats-ico">
+                    <span class="stats-label">分类</span>
+                    <span class="stats-value">4</span>
+                </div>
+                <div class="stats-row">
+                    <img src="./img/标签.png" alt="" class="stats-ico">
+                    <span class="stats-label">标签</span>
+                    <span class="stats-value">25</span>
+                </div>
+                <div class="stats-row">
+                    <img src="./img/总字数.png" alt="" class="stats-ico">
+                    <span class="stats-label">总字数</span>
+                    <span class="stats-value">24484</span>
+                </div>
+                <div class="stats-row">
+                    <img src="./img/运行时长.png" alt="" class="stats-ico">
+                    <span class="stats-label">运行时长</span>
+                    <span class="stats-value"><span class="stats-num">24</span><span class="stats-unit">天</span></span>
+                </div>
+                <div class="stats-row">
+                    <img src="./img/最后活动.png" alt="" class="stats-ico">
+                    <span class="stats-label">最后活动</span>
+                    <span class="stats-value"><span class="stats-num">4</span><span class="stats-unit">天前</span></span>
+                </div>
+            </article>
+
+            <!-- 天气卡片 -->
+            <article class="weather-card">
+                <img src="./img/定位.png" alt="" class="loc-ico">
+                <span class="loc-text">太原市</span>
+                <span class="temp-main">29℃</span>
+                <div class="weather-icon-box">
+                    <img src="./img/晴天.png" alt="" class="weather-icon">
+                </div>
+                <span class="weather-text">晴天</span>
+                <span class="temp-range">最高29℃ · 最低25℃</span>
+                <div class="weather-divider"></div>
+
+                <div class="hour-box hour-box--1">
+                    <div class="hour-content">
+                        <span class="hour-time hour-time--bold">现在</span>
+                        <img src="./img/黑晴.png" alt="" class="hour-ico">
+                        <span class="hour-temp">29℃</span>
+                    </div>
+                </div>
+                <div class="hour-box hour-box--2">
+                    <div class="hour-content">
+                        <span class="hour-time">17时</span>
+                        <img src="./img/黑晴.png" alt="" class="hour-ico">
+                        <span class="hour-temp">29℃</span>
+                    </div>
+                </div>
+                <div class="hour-box hour-box--3">
+                    <div class="hour-content">
+                        <span class="hour-time">18时</span>
+                        <img src="./img/黑晴.png" alt="" class="hour-ico">
+                        <span class="hour-temp">26℃</span>
+                    </div>
+                </div>
+                <div class="hour-box hour-box--4">
+                    <div class="hour-content">
+                        <span class="hour-time">19时</span>
+                        <img src="./img/黑晴.png" alt="" class="hour-ico">
+                        <span class="hour-temp">26℃</span>
+                    </div>
+                </div>
+
+                <div class="metric-box metric-box--1">
+                    <img src="./img/体感.png" alt="" class="metric-ico">
+                    <span class="metric-label">体感</span>
+                    <span class="metric-value metric-value--1">32°</span>
+                </div>
+                <div class="metric-box metric-box--2">
+                    <img src="./img/湿度.png" alt="" class="metric-ico">
+                    <span class="metric-label">湿度</span>
+                    <span class="metric-value metric-value--2">84%</span>
+                </div>
+                <div class="metric-box metric-box--3">
+                    <img src="./img/风速.png" alt="" class="metric-ico">
+                    <span class="metric-label">风速</span>
+                    <span class="metric-value metric-value--3">28km/h</span>
+                </div>
+            </article>
+
+            <!-- 右栏：图片卡片 + 博客卡片 -->
+            <aside class="blog-right-column">
+                <div class="blog-image-card">
+                    <img src="./img/SEVENTEEN.jpg" alt="" class="blog-image">
+                    <div class="blog-image-mask blog-image-mask--6"></div>
+                    <div class="blog-image-text blog-image-text--1">
+                        <span class="blog-image-title blog-image-title--en">SEVENTEEN</span>
+                        <span class="blog-image-subtitle">6篇文章</span>
+                    </div>
+                </div>
+                <div class="blog-image-card">
+                    <img src="./img/学习笔记.jpg" alt="" class="blog-image">
+                    <div class="blog-image-mask blog-image-mask--7"></div>
+                    <div class="blog-image-text blog-image-text--2">
+                        <span class="blog-image-title blog-image-title--cn">学习笔记</span>
+                        <span class="blog-image-subtitle">6篇文章</span>
+                    </div>
+                </div>
+                <article class="post-card post-card--1">
+                    <div class="post-text post-text--left">
+                        <h3 class="post-title">从被动检索到主动导航：NaoMen让大模型学会“使用记忆”</h3>
+                        <p class="post-desc">论文阅读笔记：将记忆转化成智能体可以学习使用的结构化动作空间</p>
+                        <p class="post-date">2026.07.11</p>
+                    </div>
+                    <div class="post-image post-image--right post-image--1">
+                        <img src="./img/1.jpg" alt="" class="post-img">
+                    </div>
+                </article>
+                <article class="post-card post-card--2">
+                    <div class="post-image post-image--left post-image--2">
+                        <img src="./img/2.jpg" alt="" class="post-img">
+                    </div>
+                    <div class="post-text post-text--right">
+                        <h3 class="post-title">RL学习笔记-西湖大学赵世玉版（更新中）</h3>
+                        <p class="post-desc">学习强化学习原理的笔记</p>
+                        <p class="post-date">2026.05.29</p>
+                    </div>
+                </article>
+                <article class="post-card post-card--3">
+                    <div class="post-text post-text--left">
+                        <h3 class="post-title">FluxMem：把记忆看成一张会不断改写的图</h3>
+                        <p class="post-desc">论文阅读笔记：从静态检索到持续演化的记忆链接</p>
+                        <p class="post-date">2026.05.20</p>
+                    </div>
+                    <div class="post-image post-image--right post-image--3">
+                        <img src="./img/3.jpg" alt="" class="post-img">
+                    </div>
+                </article>
+                <article class="post-card post-card--4">
+                    <div class="post-image post-image--left post-image--4">
+                        <img src="./img/4.jpg" alt="" class="post-img">
+                    </div>
+                    <div class="post-text post-text--right">
+                        <h3 class="post-title">高质量博客推荐</h3>
+                        <p class="post-desc">个人常听的Podcast</p>
+                        <p class="post-date">2026.04.28</p>
+                    </div>
+                </article>
+            </aside>
+            </main>
+        </section>
+
+        <!-- 页脚（同作品列表页） -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <img src="./img/logo.png" alt="logo" class="footer-logo">
+                <p class="footer-brand-name">MLioon</p>
+                <h4 class="footer-col-title footer-title--nav">快速导航</h4>
+                <nav class="footer-nav">
+                    <a href="./index.html">首页</a>
+                    <a href="./works.html">作品</a>
+                    <a href="./about.html">关于</a>
+                    <a href="./resume.html">简历</a>
+                    <a href="./blog.html">博客</a>
+                    <a href="./contact.html">联系</a>
+                </nav>
+                <h4 class="footer-col-title footer-title--contact">联系我们</h4>
+                <p class="footer-contact-line footer-contact-line--1">联系电话：15513623029</p>
+                <p class="footer-contact-line footer-contact-line--2">邮箱：3264581403@qq.com</p>
+                <p class="footer-contact-line footer-contact-line--3">地址：山西省太原市古交市青年路125号</p>
+                <div class="footer-divider"></div>
+                <p class="footer-copyright">Copyright © 2026 MLioon All Rights Recerved</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        var header = document.getElementById('siteHeader');
+        var logoImg = document.getElementById('logoImg');
+        window.addEventListener('scroll', function () {
+            var threshold = window.innerHeight || 1080;
+            if (window.scrollY + 84 >= threshold) {
+                header.classList.add('nav-scrolled');
+                logoImg.src = './img/logo1.png';
+            } else {
+                header.classList.remove('nav-scrolled');
+                logoImg.src = './img/logo.png';
+            }
+        });
+    </script>
+</body>
+</html>

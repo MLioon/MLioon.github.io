@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>飞云楼 · MLioon</title>
+    <link rel="stylesheet" href="./css/detail.css">
+</head>
+<body>
+    <!-- 深色区域：建筑模型与标注 -->
+    <section class="detail-hero">
+        <div class="hero-inner">
+            <a href="./works.html" class="close-btn">
+                <img src="./img/关.png" alt="关闭">
+            </a>
+
+            <p class="hero-desc">本作品以山西运城万荣东岳庙的飞云楼为原型进行三维建模创作，是基于传统古建筑数字化复原的期末设计作业，旨在通过三维技术还原这座“中华第一木楼”的建筑形制与艺术特色。</p>
+
+            <img src="./img/飞云楼.png" alt="飞云楼" class="main-model">
+
+            <!-- 标注：屋顶 -->
+            <img src="./img/屋顶.png" alt="屋顶" class="anno anno--roof">
+            <svg class="connector connector--roof" width="102" height="66">
+                <path d="M 0 65 L 0 16 A 16 16 0 0 1 16 0 L 101 0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="0" cy="65" r="6" fill="#FFFFFF"/>
+            </svg>
+
+            <!-- 标注：屋顶斗拱 -->
+            <img src="./img/屋顶斗拱.png" alt="屋顶斗拱" class="anno anno--roof-dougong">
+            <div class="line line--roof-dougong"></div>
+            <div class="dot dot--roof-dougong"></div>
+
+            <!-- 标注：三楼屋顶 -->
+            <img src="./img/三楼屋顶.png" alt="三楼屋顶" class="anno anno--third-roof">
+            <div class="line line--third-roof"></div>
+            <div class="dot dot--third-roof"></div>
+
+            <!-- 标注：二楼屋顶 -->
+            <img src="./img/二楼屋顶.png" alt="二楼屋顶" class="anno anno--second-roof">
+            <div class="line line--second-roof"></div>
+            <div class="dot dot--second-roof"></div>
+
+            <!-- 标注：一楼拐角 -->
+            <img src="./img/一楼拐角.png" alt="一楼拐角" class="anno anno--first-corner">
+            <div class="line line--first-corner"></div>
+            <div class="dot dot--first-corner"></div>
+
+            <!-- 标注：一楼斗拱 -->
+            <img src="./img/一楼斗拱.png" alt="一楼斗拱" class="anno anno--first-dougong">
+            <div class="line line--first-dougong"></div>
+            <div class="dot dot--first-dougong"></div>
+        </div>
+    </section>
+
+    <!-- 白色区域：建模说明 -->
+    <section class="detail-content">
+        <div class="content-inner">
+            <img src="./img/白模.png" alt="白模" class="content-img content-img--baimo">
+            <p class="content-text content-text--1">建模过程中，严格参照飞云楼的实物测绘资料与历史文献，精准还原了其四重檐十字歇山顶的核心结构，以及木构件榫卯咬合、层叠挑出的建筑细节，包括楼体的斗拱群、檐角起翘、栏杆雕花等典型元素，最大程度保留了飞云楼“玲珑精巧、巍峨壮观”的视觉特征。在模型精度把控上，小至斗拱的层级关系、大至楼体的比例尺度，均经过反复校对与调整，确保结构的准确性与细节的完整性。</p>
+            <p class="content-text content-text--2">在表现形式上，分别输出白模线框版与贴图渲染版：白模着重展现建筑的空间结构与框架逻辑，清晰呈现各部件的组合关系；贴图版则通过材质模拟木材的纹理、砖瓦的质感，进一步还原古建筑的真实视觉效果，让数字化模型兼具结构准确性与视觉表现力。</p>
+            <img src="./img/建模.png" alt="建模" class="content-img content-img--model">
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="./img/logo.png" alt="logo" class="footer-logo">
+            <p class="footer-brand-name">MLioon</p>
+
+            <h4 class="footer-col-title footer-title--nav">快速导航</h4>
+            <nav class="footer-nav">
+                <a href="./index.html">首页</a>
+                <a href="./works.html">作品</a>
+                <a href="#">关于</a>
+                <a href="#">简历</a>
+                <a href="#">博客</a>
+                <a href="#">联系</a>
+            </nav>
+
+            <h4 class="footer-col-title footer-title--contact">联系我们</h4>
+            <p class="footer-contact-line footer-contact-line--1">联系电话：15513623029</p>
+            <p class="footer-contact-line footer-contact-line--2">邮箱：3264581403@qq.com</p>
+            <p class="footer-contact-line footer-contact-line--3">地址：山西省太原市古交市青年路125号</p>
+
+            <div class="footer-divider"></div>
+            <p class="footer-copyright">Copyright © 2026 MLioon All Rights Recerved</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function () {
+            document.querySelector('.hero-inner').classList.add('show');
+        });
+    </script>
+</body>
+</html>

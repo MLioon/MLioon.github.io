@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系 · MLioon</title>
+    <link rel="stylesheet" href="./css/contact.css">
+</head>
+<body>
+    <!-- 固定导航栏（同关于页布局颜色） -->
+    <div class="site-header" id="siteHeader">
+        <a href="./index.html" class="logo">
+            <img src="./img/logo.png" alt="logo" id="logoImg">
+        </a>
+        <h1 class="logo-title">MLioon</h1>
+        <nav class="main-nav">
+            <a href="./index.html">首页</a>
+            <a href="./works.html">作品</a>
+            <a href="./about.html">关于</a>
+            <a href="./resume.html">简历</a>
+            <a href="./blog.html">博客</a>
+            <a href="#" class="active">联系</a>
+        </nav>
+        <div class="divider"></div>
+    </div>
+
+    <div class="pages-wrapper" id="pagesWrapper">
+        <!-- 第一屏 -->
+        <section class="page page-1">
+            <img src="./img/联.jpg" alt="bg" class="hero-bg">
+            <div class="hero-mask"></div>
+            <img src="./img/联系.png" alt="联系" class="hero-title-img">
+            <p class="hero-desc">无论是合作邀约、实习机会，还是一次关于创作的交流——<br>欢迎随时联系，我会在24小时内回复你</p>
+
+            <!-- 深色条 + 5张图片卡片 -->
+            <div class="contact-strip">
+                <div class="strip-card"><img src="./img/11.jpg" alt="" class="strip-img"></div>
+                <div class="strip-card"><img src="./img/22.jpg" alt="" class="strip-img"></div>
+                <div class="strip-card"><img src="./img/33.jpg" alt="" class="strip-img"></div>
+                <div class="strip-card"><img src="./img/44.jpg" alt="" class="strip-img"></div>
+                <div class="strip-card"><img src="./img/55.jpg" alt="" class="strip-img"></div>
+            </div>
+        </section>
+
+        <!-- 第二屏 -->
+        <section class="page page-2">
+            <h2 class="page2-title">MLioon</h2>
+
+            <!-- 4 组竖线+标题+信息 -->
+            <div class="info-item info-item--1">
+                <span class="info-bar"></span>
+                <h3 class="info-label">地址</h3>
+                <p class="info-value">山西省太原市古交市青年路125号</p>
+            </div>
+            <div class="info-item info-item--2">
+                <span class="info-bar"></span>
+                <h3 class="info-label">联系电话</h3>
+                <p class="info-value">15513623029</p>
+            </div>
+            <div class="info-item info-item--3">
+                <span class="info-bar"></span>
+                <h3 class="info-label">电子邮箱</h3>
+                <p class="info-value">3264581403@qq.com</p>
+            </div>
+            <div class="info-item info-item--4">
+                <span class="info-bar"></span>
+                <h3 class="info-label">邮编</h3>
+                <p class="info-value">030200</p>
+            </div>
+
+            <!-- 社交平台 -->
+            <div class="social-item social-item--bili">
+                <img src="./img/bilibili.png" alt="" class="social-icon">
+                <div class="social-text">
+                    <h4 class="social-name">哔哩哔哩</h4>
+                    <p class="social-account">MLioon</p>
+                </div>
+            </div>
+            <div class="social-item social-item--weibo">
+                <img src="./img/微博.png" alt="" class="social-icon">
+                <div class="social-text">
+                    <h4 class="social-name">微博</h4>
+                    <p class="social-account">MLioon</p>
+                </div>
+            </div>
+            <img src="./img/微信.jpg" alt="" class="wechat-qr">
+
+            <!-- 页脚（同首页） -->
+            <footer>
+                <div class="footer-left">
+                    <img class="footer-logo" src="./img/logo.png" alt="logo">
+                    <span class="footer-brand">MLioon</span>
+                </div>
+                <div class="footer-center">
+                    <h4>快速导航</h4>
+                    <div class="footer-nav">
+                        <a href="./index.html">首页</a><a href="./works.html">作品</a>
+                        <a href="./about.html">关于</a><a href="./resume.html">简历</a>
+                        <a href="./blog.html">博客</a><a href="./contact.html">联系</a>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <h4>联系我们</h4>
+                    <p>联系电话：15513623029</p>
+                    <p>邮箱：3264581403@qq.com</p>
+                    <p>地址：山西省太原市古交市青年路125号</p>
+                </div>
+                <div class="footer-divider"></div>
+                <p class="footer-copyright">Copyright © 2026 MLioon All Rights Recerved</p>
+            </footer>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            var wrapper = document.getElementById('pagesWrapper');
+            var header = document.getElementById('siteHeader');
+            var logoImg = document.getElementById('logoImg');
+            var scale = 1;
+            function fit() {
+                scale = window.innerWidth / 1920;
+                wrapper.style.transform = 'scale(' + scale + ')';
+                header.style.transform = 'scale(' + scale + ')';
+                // 关键：动态设置body高度，让滚动区域正好匹配缩放后的内容
+                document.body.style.height = (1080 * 2 * scale) + 'px';
+            }
+            fit();
+            window.addEventListener('resize', fit);
+
+            /* 第一屏入场动画：深色矩形先出现，5张照片从左到右依次呈现（间隔1s） */
+            window.addEventListener('load', function () {
+                document.querySelector('.page-1').classList.add('show');
+            });
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY >= 1080 * scale) {
+                    header.classList.add('nav-scrolled');
+                    logoImg.src = './img/logo1.png';
+                } else {
+                    header.classList.remove('nav-scrolled');
+                    logoImg.src = './img/logo.png';
+                }
+
+                /* 两屏全屏吸附：停在 0 或 1080*scale */
+                var p1 = 0;
+                var p2 = 1080 * scale;
+                if (window.scrollY > 0 && window.scrollY < p2) {
+                    clearTimeout(window._snapTimer);
+                    window._snapTimer = setTimeout(function () {
+                        var target = window.scrollY < p2 / 2 ? p1 : p2;
+                        window.scrollTo({ top: target, behavior: 'smooth' });
+                    }, 80);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

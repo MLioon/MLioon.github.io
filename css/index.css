@@ -1,0 +1,708 @@
+@charset "utf-8";
+
+html, body {
+    width: 100%;
+    background: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 84px;
+    background: #fff;
+    z-index: 100;
+    transform-origin: top left;
+}
+
+.pages-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    transform-origin: top left;
+}
+
+.page {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #fff;
+}
+
+.logo {
+    position: absolute;
+    left: 50px;
+    top: 20px;
+    width: 44px;
+    height: 40px;
+}
+
+.logo-title {
+    position: absolute;
+    left: 106px;
+    top: 27px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #000000;
+}
+
+nav {
+    position: absolute;
+    right: 50px;
+    top: 34px;
+    display: flex;
+    gap: 64px;
+}
+
+nav a {
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #767676;
+    transition: color 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+    color: #333333;
+}
+
+.divider {
+    position: absolute;
+    left: 50px;
+    top: 82px;
+    width: 1820px;
+    height: 2px;
+    background: #D8D8D8;
+}
+
+.hero-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 190px;
+    text-align: center;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 124px;
+    line-height: 1.2;
+    color: #333333;
+}
+
+.photo {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: left 0.8s cubic-bezier(.25,.8,.25,1),
+                top 0.8s cubic-bezier(.25,.8,.25,1),
+                transform 0.8s ease,
+                opacity 0.5s ease;
+    will-change: left, top, transform, opacity;
+}
+
+.photo-1 { left: 365px;     top: 616.08px; transform: rotate(-9.78deg); }
+.photo-2 { left: 536.31px;  top: 559.85px; transform: rotate(-4.95deg); }
+.photo-3 { left: 693.31px;  top: 592.42px; transform: rotate(-3.19deg); }
+.photo-4 { left: 832.31px;  top: 591.43px; transform: rotate(-1.28deg); }
+.photo-5 { left: 979.84px;  top: 576.09px; transform: rotate(2.78deg); }
+.photo-6 { left: 1145.34px; top: 572.52px; transform: rotate(7.73deg); }
+.photo-7 { left: 1335.2px;  top: 548.73px; transform: rotate(16deg); }
+
+.slogan {
+    position: absolute;
+    left: 825px;
+    top: 897px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 18px;
+    color: #3D3D3D;
+}
+
+.btn-learn {
+    position: absolute;
+    left: 879px;
+    top: 950px;
+    width: 162px;
+    height: 37px;
+    border-radius: 20px;
+    background: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.3s;
+}
+
+.btn-learn span {
+    font-family: "Bernard MT Condensed", "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.btn-learn svg {
+    width: 30px;
+    transition: transform 0.3s;
+}
+
+.btn-learn:hover {
+    background: #000000;
+}
+
+.btn-learn:hover svg {
+    transform: translateX(4px);
+}
+
+/* ========== 第二页：近期作品 ========== */
+.page-2 .works-title {
+    position: absolute;
+    left: 124px;
+    top: 298px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 96px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-2 .works-subtitle {
+    position: absolute;
+    left: 124px;
+    top: 404px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #333333;
+    letter-spacing: 2px;
+}
+
+.page-2 .works-desc {
+    position: absolute;
+    left: 124px;
+    top: 461px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #767676;
+}
+
+.page-2 .works-item {
+    position: absolute;
+    left: 124px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.page-2 .works-item span {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-2 .works-item-1 { top: 566px; }
+.page-2 .works-item-2 { top: 626px; }
+.page-2 .works-item-3 { top: 686px; }
+.page-2 .works-item-4 { top: 746px; }
+
+.page-2 .works-arrow {
+    width: 58px;
+    height: 16px;
+}
+
+.page-2 .work-img {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: left 0.8s cubic-bezier(.25,.8,.25,1),
+                top 0.8s cubic-bezier(.25,.8,.25,1),
+                transform 0.8s ease,
+                opacity 0.5s ease;
+    will-change: left, top, transform, opacity;
+}
+
+.page-2 .work-img-1 { left: 648px;  top: 347px; z-index: 1; }
+.page-2 .work-img-2 { left: 862px;  top: 438px; z-index: 2; }
+.page-2 .work-img-3 { left: 1075px; top: 532px; z-index: 3; }
+.page-2 .work-img-4 { left: 1291px; top: 629px; z-index: 4; }
+.page-2 .work-img-5 { left: 1504px; top: 723px; z-index: 5; }
+.page-2 .work-img-6 { left: 1721px; top: 817px; z-index: 6; }
+
+.page-2 .bubble {
+    position: absolute;
+    width: 127px;
+    height: 44px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.page-2.show-bubbles .bubble {
+    opacity: 1;
+}
+
+.page-2 .bubble-1 { left: 825px;  top: 268px; }
+.page-2 .bubble-2 { left: 1261px; top: 451px; }
+
+.page-2 .bubble-rect {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 127px;
+    height: 44px;
+    border-radius: 25px;
+    background: #fdf2dc;
+}
+
+.page-2 .bubble-2 .bubble-rect {
+    background: #4273ab;
+}
+
+.page-2 .bubble-triangle {
+    position: absolute;
+    left: 66px;
+    top: 30px;
+    width: 30px;
+    height: 33px;
+    overflow: visible;
+}
+
+.page-2 .bubble-2 .bubble-triangle path {
+    fill: #4273ab;
+    stroke: #4273ab;
+}
+
+.page-2 .bubble-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-2 .bubble-2 .bubble-text {
+    color: #ffffff;
+}
+
+.page-2 .scroll-btn {
+    position: absolute;
+    left: 1834px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+}
+
+.page-2 .scroll-up { top: 498px; }
+.page-2 .scroll-down { top: 552px; }
+
+.page-2 .scroll-btn img {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 24px;
+    height: 24px;
+}
+
+.page-2 .btn-works {
+    position: absolute;
+    left: 852px;
+    top: 949px;
+    width: 217px;
+    height: 45px;
+    border-radius: 25px;
+    background: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.3s;
+}
+
+.page-2 .btn-works span {
+    font-family: "Bernard MT Condensed", "Times New Roman", serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.page-2 .btn-works svg {
+    width: 30px;
+    transition: transform 0.3s;
+}
+
+.page-2 .btn-works:hover {
+    background: #000000;
+}
+
+.page-2 .btn-works:hover svg {
+    transform: translateX(4px);
+}
+
+/* ========== 第三页：创作语言 ========== */
+.page-3 .page3-deco {
+    position: absolute;
+    left: 1721px;
+    top: -263px;
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.page-3 .page3-title {
+    position: absolute;
+    left: 111px;
+    top: 150px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 96px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-3 .page3-subtitle {
+    position: absolute;
+    left: 111px;
+    top: 260px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #333333;
+    letter-spacing: 1px;
+}
+
+/* 四个不规则多边形卡片：高度 663px，在第三屏内完整显示 */
+.page-3 {
+    overflow: hidden;
+}
+
+.page-3 .skill-card {
+    position: absolute;
+    top: 349px;
+    height: 663px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.skill-card .skill-bg,
+.skill-card .skill-mask {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.skill-card .skill-mask {
+    z-index: 2;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* 卡片1：动画与动态 — 左上(50,349) 右上(560,349) 右下(406,1012) 左下(50,1012) */
+.page-3 .skill-card-1 {
+    left: 50px;
+    width: 510px;
+    clip-path: polygon(0 0, 510 0, 356 663, 0 663);
+}
+
+/* 卡片2：视觉与设计 — 左上(592,349) 右上(1023,349) 右下(869,1012) 左下(438,1012) */
+.page-3 .skill-card-2 {
+    left: 438px;
+    width: 585px;
+    clip-path: polygon(154 0, 585 0, 431 663, 0 663);
+}
+
+/* 卡片3：前端与交互 — 左上(1055,349) 右上(1485,349) 右下(1331,1012) 左下(901,1012) */
+.page-3 .skill-card-3 {
+    left: 901px;
+    width: 584px;
+    clip-path: polygon(154 0, 584 0, 430 663, 0 663);
+}
+
+/* 卡片4：工作流与影像 — 左上(1517,349) 右上(1870,349) 右下(1870,1012) 左下(1363,1012) */
+.page-3 .skill-card-4 {
+    left: 1363px;
+    width: 507px;
+    clip-path: polygon(154 0, 507 0, 507 663, 0 663);
+}
+
+/* 四个标题 */
+.page-3 .skill-heading {
+    position: absolute;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+    z-index: 10;
+}
+
+.page-3 .skill-heading-1 { left: 134px;  top: 424px; }
+.page-3 .skill-heading-2 { left: 604px;  top: 424px; color: #ffffff; }
+.page-3 .skill-heading-3 { left: 1066px; top: 424px; }
+.page-3 .skill-heading-4 { left: 1513px; top: 424px; color: #ffffff; }
+
+/* 四个编号 */
+.page-3 .skill-num {
+    position: absolute;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+    z-index: 10;
+}
+
+.page-3 .skill-num-1 { left: 440px;  top: 440.5px; }
+.page-3 .skill-num-2 { left: 916px;  top: 440.5px; color: #ffffff; }
+.page-3 .skill-num-3 { left: 1378px; top: 440.5px; }
+.page-3 .skill-num-4 { left: 1824px; top: 440.5px; color: #ffffff; }
+
+/* 工具名统一样式 */
+.page-3 .tool {
+    position: absolute;
+    font-family: "Bernard MT Condensed", "Times New Roman", serif;
+    font-size: 36px;
+    line-height: 1;
+    color: #333333;
+    z-index: 10;
+}
+
+/* 卡片1的工具 */
+.page-3 .tool-1-1 { left: 204px; top: 587px; }
+.page-3 .tool-1-2 { left: 173px; top: 685px; }
+.page-3 .tool-1-3 { left: 113px; top: 783px; }
+
+/* 卡片2的工具（白色） */
+.page-3 .tool-2-1 { left: 651px; top: 587px; color: #ffffff; }
+.page-3 .tool-2-2 { left: 632px; top: 685px; color: #ffffff; }
+.page-3 .tool-2-3 { left: 597px; top: 783px; color: #ffffff; }
+
+/* 卡片3的工具 */
+.page-3 .tool-3-1 { left: 1123px; top: 587px; }
+.page-3 .tool-3-2 { left: 1092px; top: 685px; }
+.page-3 .tool-3-3 { left: 1110px; top: 783px; }
+
+/* 卡片4的工具（白色） */
+.page-3 .tool-4-1 { left: 1566px; top: 587px; color: #ffffff; }
+.page-3 .tool-4-2 { left: 1580px; top: 685px; color: #ffffff; }
+.page-3 .tool-4-3 { left: 1526px; top: 783px; color: #ffffff; }
+
+/* ========== 第四页：联系页第二屏内容 ========== */
+.page-4 {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #ffffff;
+    overflow: visible;
+}
+
+/* MLioon 标题 */
+.page-4 .page4-title {
+    position: absolute;
+    left: 50px; top: 126px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: #333333;
+}
+
+/* 信息项（4 组） */
+.page-4 .info-item { position: absolute; }
+
+.page-4 .info-bar {
+    position: absolute;
+    left: 0; top: 0;
+    width: 8px; height: 79px;
+    background: #333333;
+    border-radius: 5px;
+}
+
+.page-4 .info-label {
+    position: absolute;
+    left: 36px; top: 0;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 37px;
+    height: 37px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.page-4 .info-value {
+    position: absolute;
+    left: 37px; top: 53px;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    height: 26px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.page-4 .info-item--3 .info-value { left: 36px; }
+
+.page-4 .info-item--1 { left: 50px; top: 284px; }
+.page-4 .info-item--2 { left: 665px; top: 284px; }
+.page-4 .info-item--3 { left: 985px; top: 284px; }
+.page-4 .info-item--4 { left: 1405px; top: 284px; }
+
+/* 社交平台 */
+.page-4 .social-item { position: absolute; display: flex; align-items: flex-start; }
+.page-4 .social-icon { width: 56px; height: 56px; object-fit: contain; }
+.page-4 .social-text { margin-left: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+.page-4 .social-name {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-4 .social-account {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+}
+
+.page-4 .social-item--bili { left: 50px; top: 484px; }
+.page-4 .social-item--weibo { left: 462px; top: 484px; }
+
+.page-4 .wechat-qr {
+    position: absolute;
+    left: 829px; top: 461px;
+    width: 131px; height: 131px;
+    object-fit: cover;
+}
+
+/* Footer 区域 */
+.page-4 footer {
+    position: absolute;
+    left: 0;
+    top: 674px;
+    width: 1920px;
+    height: 406px;
+    background: #333333;
+}
+
+.page-4 .footer-left {
+    position: absolute;
+    left: 99px;
+}
+
+.page-4 .footer-logo {
+    position: absolute;
+    left: 0;
+    top: 47px;
+    width: 97px;
+    height: 90px;
+}
+
+.page-4 .footer-brand {
+    position: absolute;
+    left: 0;
+    top: 168px;
+    font-family: "庞门正道标题体", "Microsoft YaHei", sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.page-4 .footer-center {
+    position: absolute;
+    left: 982px;
+    top: 70px;
+}
+
+.page-4 .footer-center h4 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.page-4 .footer-nav {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px 80px;
+}
+
+.page-4 .footer-nav a {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    color: #b9b3b3;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.page-4 .footer-nav a:hover {
+    color: #e0e0e0;
+}
+
+.page-4 .footer-right {
+    position: absolute;
+    left: 1373px;
+    top: 70px;
+}
+
+.page-4 .footer-right h4 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 22px;
+    line-height: 29px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.page-4 .footer-right p {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    color: #b9b3b3;
+    margin-top: 32px;
+    margin-bottom: 0;
+}
+
+.page-4 .footer-right p + p {
+    margin-top: 10px;
+}
+
+.page-4 .footer-divider {
+    position: absolute;
+    left: 50px;
+    top: 294px;
+    bottom: 60px;
+    width: 1820px;
+    height: 2px;
+    background: #b9b3b3;
+}
+
+.page-4 .footer-copyright {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 340px;
+    bottom: 22px;
+    text-align: center;
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    color: #b9b3b3;
+}

@@ -1,0 +1,65 @@
+@charset "utf-8";
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #2B2B2B;
+    overflow: hidden;   /* 单屏页：禁止任何滚动 */
+}
+
+a { text-decoration: none; }
+img { display: block; }
+
+/* ========== 页面容器（单屏，同全站缩放方案） ========== */
+.pages-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    transform-origin: top left;
+}
+
+.page {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+}
+
+.page-404 {
+    background: #2B2B2B;
+}
+
+/* 404.png 铺满整屏 1920×1080 */
+.bg-404 {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px;
+    height: 1080px;
+    object-fit: cover;
+}
+
+/* 返回按钮：x51,y83 直径60 圆 #D8D8D8 */
+.back-btn {
+    position: absolute;
+    left: 51px; top: 83px;
+    width: 60px; height: 60px;
+    background: #D8D8D8;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #FFFFFF;
+}
+
+/* 返回.png：页面 x58,y92 → 相对按钮 left:7px top:9px */
+.back-arrow {
+    position: absolute;
+    left: 7px; top: 9px;
+    width: 46px; height: 46px;
+    object-fit: contain;
+}

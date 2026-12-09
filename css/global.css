@@ -1,0 +1,49 @@
+@charset "utf-8";
+/*全局变量*/
+:root{
+    --width: 1200px;
+    --color: #f00;
+    --colorBorder: #000;
+}
+/*公共类*/
+a:hover{color:var(--color);}
+.col-red{color:#ff0000!important;}
+.w100{width:100vw;}
+.h100{height:100vh;}
+.container{width: var(--width); margin:0 auto;}
+.container::before,.container::after{content:"";display:table;}
+.container::after{clear:both;}
+.fl{float:left;}
+.fr{float:right;}
+.clearfix::before,.clearfix::after{content:"";display:table;}
+.clearfix::after{clear:both;}
+.clearfix{zoom:1; /*IE/7/6*/ }
+.f12{font-size:12px;}
+.f13{font-size:13px;}
+.f14{font-size:14px;}
+.f16{font-size:16px;}
+.f18{font-size:18px;}
+.f20{font-size:20px;}
+.f24{font-size:24px;}
+.f28{font-size:28px;}
+.c-333{color:#333;}
+.c-666{color:#666;}
+.c-999{color:#999;}
+.c-ccc{color:#ccc;}
+.c-fff{color:#fff;}
+.t-left{text-align:left;}
+.t-center{text-align:center;}
+.t-right{text-align:right;}
+.lh150{line-height:150%;}
+.lh180{line-height:180%;}
+.lh200{line-height:200%;}
+.fwb{font-weight:bold;}
+.t2{text-indent:2em;}
+.t-underline{text-decoration:underline;}
+.hide{display:none;}
+.show{display:block;}
+.d-b{display:block;}
+.d-ib{display:inline-block;}
+.btn{cursor:pointer; border:0; overflow:visible;}
+.inputs{border:1px var(--colorBorder) solid; padding-left:10px; padding-right:10px;}
+.textarea{border:1px var(--colorBorder) solid; padding: 10px;}
